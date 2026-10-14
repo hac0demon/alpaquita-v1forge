@@ -1,0 +1,59 @@
+# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+pkgname=syslinux
+pkgver=6.04_pre1
+pkgrel=19
+_ver=${pkgver/_/-}
+pkgdesc="Boot loader for the Linux operating system"
+url="https://syslinux.org"
+arch="x86 x86_64"
+license="GPL-2.0-or-later"
+makedepends="linux-headers nasm perl util-linux-dev gnu-efi-dev"
+depends="mtools blkid initramfs-generator"
+triggers="syslinux.trigger=/boot"
+install="syslinux.post-upgrade"
+ldpath="/usr/share/syslinux"
+subpackages="$pkgname-doc $pkgname-dev"
+source="https://www.kernel.org/pub/linux/utils/boot/syslinux/Testing/${pkgver%_pre*}/syslinux-$_ver.tar.xz
+	update-extlinux.conf
+	update-extlinux
+	0008-Fix-build-with-GCC-14.patch
+	0018-prevent-pow-optimization.patch
+	fix-sysmacros.patch
+	gcc-10.patch
+	"
+
+case "$CARCH" in
+x86)	_loaderarch=efi32;;
+x86_64)	_loaderarch=efi64;;
+esac
+
+builddir="$srcdir"/$pkgname-$_ver
+options="textrels !check"
+
+build() {
+	unset LDFLAGS
+	make $_loaderarch installer
+}
+
+package() {
+	make -j1 INSTALLROOT="$pkgdir" MANDIR=/usr/share/man \
+		bios $_loaderarch install
+
+	mkdir -p "$pkgdir"/etc/update-extlinux.d
+	cp "$srcdir"/update-extlinux.conf "$pkgdir"/etc/
+	sed "/^version=/s/=.*/=$pkgver-r$pkgrel/" "$srcdir"/update-extlinux \
+		> "$pkgdir"/sbin/update-extlinux
+	chmod 755 "$pkgdir"/sbin/update-extlinux
+
+	install -Dm644 -t "$pkgdir"/usr/share/doc/$pkgname "$builddir"/doc/*.txt
+}
+
+sha512sums="
+7927dd39be8e2dcf4138a6fea33def67d19d938379d694f15b48fdd2f5924c028b7a9e7bd71d0c7c6630c203e9e2a54296628e530632ad5e6f55b1ebefe8fc98  syslinux-6.04-pre1.tar.xz
+1eaafa790be8b98ff70d06ac49634550ed700f25f3c5c185b2db826fae30facef0c3a2ef97d5f113909e0544df0f6aeac17444758b2c8bddd8ba66701783532b  update-extlinux.conf
+ebd33afdc8c0ea18867f9bc970e54da6b72fc8dddc0475b0d6b24f6c76a1d7d7b8568332f3f9b36122af273d5bd5ea940e8d4aaf978d86029d015329f74c480c  update-extlinux
+946420820767ce5ff57fc23d2f6e5c5c34f9de944441cefc05d2fb5117d8fc7c714f9cbf96ba4755701838b184ad45b784110b4f4c20b9063de78c8a9ea692e0  0008-Fix-build-with-GCC-14.patch
+5fac35dc3f2a33be6982be92ab8152c03b5e4131fd8a322ebd7b452e6ddec5a0bc8a4438da203b827a4d60e6dfde80a1c57971fe5eb996b46ff8eaa882eab5c3  0018-prevent-pow-optimization.patch
+9f175cb35a5e147b254184e6cb82781d1c66a43b3df676d3839408ff7b7fc7015dbefbad4674973449ace566921ddee61960a97012af16ff6fba516cf2feafd5  fix-sysmacros.patch
+62a45f94107300b05a93be18a228c15ae9ce90addeee39a1ef35845077b493e72ebed35791bf8db21c406c379a83220cc4db4e1919c01fcd387ae10b2cfc8861  gcc-10.patch
+"

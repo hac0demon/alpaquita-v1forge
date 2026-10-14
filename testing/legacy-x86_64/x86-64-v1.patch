@@ -1,0 +1,18 @@
+--- a/core/gcc/APKBUILD
++++ b/core/gcc/APKBUILD
+@@ -311,5 +311,5 @@ build() {
+ 	case "$CTARGET" in
+ 	aarch64-*-*-*)		_arch_configure="--with-arch=armv8-a --with-abi=lp64";;
+-	x86_64-*-*-*)		_arch_configure="--with-arch=x86-64-v2";;
++	x86_64-*-*-*)		_arch_configure="--with-arch=${ALPAQUITA_X86_64_ARCH:-x86-64-v2} --with-tune=generic";;
+ 	armv5-*-*-*eabi)	_arch_configure="--with-arch=armv5te --with-tune=arm926ej-s --with-float=soft --with-abi=aapcs-linux";;
+ 	armv6-*-*-*eabihf)	_arch_configure="--with-arch=armv6kz --with-tune=arm1176jzf-s --with-fpu=vfpv2 --with-float=hard --with-abi=aapcs-linux";;
+--- a/core/glibc/APKBUILD
++++ b/core/glibc/APKBUILD
+@@ -117,4 +117,6 @@ _build()
+ 	if [ -n "$isa" ]; then
+ 		build_path="${build_path}-${isa}"
+ 		extra_cflags="-march=${isa}"
++	elif [ "$CARCH" = "x86_64" ] && [ "${ALPAQUITA_X86_64_ARCH:-}" = "x86-64" ]; then
++		extra_cflags="-march=x86-64 -mtune=generic"
+ 	fi

@@ -21,7 +21,7 @@ makedepends="
 	"
 checkdepends="bash python3"
 subpackages="$pkgname-doc $pkgname-openrc rrsync::noarch"
-source="https://download.samba.org/pub/rsync/rsync-$pkgver.tar.gz
+source="https://download.samba.org/pub/rsync/src/rsync-$pkgver.tar.gz
 	dont-use-nobody.patch
 	test-misc-coverage-no-glibc.patch
 	test-output-control-chars-no-locale.patch
@@ -121,7 +121,8 @@ build() {
 		--without-included-popt \
 		--without-included-zlib \
 		--disable-md2man \
-		--disable-openssl
+		--disable-openssl \
+		--disable-roll-simd
 		# openssl is disabled since xxh checksums are faster anyway
 	make
 }

@@ -1,0 +1,5 @@
+--- a/nlplug-findfs/nlplug-findfs.c
++++ b/nlplug-findfs/nlplug-findfs.c
+@@ -872 +872 @@
+-	fd = open(outfile, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC);
++	fd = open(outfile, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0644);

@@ -1,0 +1,41 @@
+# Contributor: Carlo Landmeter <clandmeter@alpinelinux.org>
+# Maintainer: Robert Mongold <rtmongold@gmail.com>
+pkgname=libid3tag
+pkgver=0.16.4
+pkgrel=0
+pkgdesc="MAD ID3 tagger for MP3 audio files"
+url="https://codeberg.org/tenacityteam/libid3tag"
+arch="all"
+license="GPL-2.0-or-later"
+options="!check" # no tests
+makedepends="
+	cmake
+	gperf
+	samurai
+	zlib-dev
+	"
+subpackages="$pkgname-dev"
+source="$pkgname-$pkgver.tar.gz::https://codeberg.org/tenacityteam/libid3tag/archive/$pkgver.tar.gz"
+builddir="$srcdir/$pkgname"
+
+# secfixes:
+#   0.16.2-r0:
+#     - CVE-2017-11550
+#   0.16.1-r0:
+#     - CVE-2017-11551
+
+build() {
+	cmake3.5 -B build -G Ninja \
+		-DCMAKE_BUILD_TYPE=MinSizeRel \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib
+	cmake --build build
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+}
+
+sha512sums="
+7ea09cc9a2047799d3f8a0dceebc9822ea1625f045c637a65dfa85364b17556b5dccb8b6cc9a8991e45f2b8d35d2b4f0fd084144afb40738d99bc0a60479223c  libid3tag-0.16.4.tar.gz
+"

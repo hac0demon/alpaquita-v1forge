@@ -1,0 +1,10 @@
+--- a/src/prog/gpm-root.y
++++ b/src/prog/gpm-root.y
+@@ -1197,7 +1197,7 @@ int main(int argc, char **argv)
+    childaction.sa_handler=reap_children;
+ #if defined(__GLIBC__)
+-   __sigemptyset(&childaction.sa_mask);
++   sigemptyset(&childaction.sa_mask);
+ #else /* __GLIBC__ */
+    sigemptyset(&childaction.sa_mask);
+ #endif /* __GLIBC__ */
