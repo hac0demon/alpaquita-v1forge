@@ -39,6 +39,7 @@ jobs:
         if: steps.update.outputs.packages_changed == 'true' || inputs.publish_existing == true
         run: |
           mkdir -p _site/portable/x86_64 _site/keys
+          cp cloudflare/pages/index.html _site/index.html
           cp "$REPODEST/portable/x86_64/APKINDEX.tar.gz" _site/portable/x86_64/
           cp "$PACKAGER_PUBKEY" _site/keys/
 
