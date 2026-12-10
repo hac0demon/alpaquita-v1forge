@@ -1,60 +1,50 @@
 # Maintainer: Slava Ivashkevich <hac0demon@gmail.com>
 pkgname=mc6
-pkgver=6.0.4
+pkgver=6.2.0
 pkgrel=0
-pkgdesc="M-Commander: A fork of GNU Midnight Commander with dynamic panel plugins"
-url="https://github.com/blue-panels/mc6"
+pkgdesc="M-Commander, a fork of GNU Midnight Commander with dynamic panel plugins"
+url="https://github.com/blue-panels/mcommander"
 arch="all"
 license="GPL-3.0-or-later"
-# It replaces and provides 'mc' functionality, intentionally using the standard commands
+# Preserve the legacy V1 image's expected commands while tracking the renamed upstream project.
 provides="mc=$pkgver-r$pkgrel"
 replaces="mc"
 provider_priority=50
-depends=""
 makedepends="
-	autoconf
-	automake
 	build-base
 	gettext-dev
-	git
 	glib-dev
-	libtool
-	m4
+	libarchive-dev
+	meson
 	ncurses-dev
+	ninja
 	perl
-	pkgconf
+	python3
+	slang-dev
 	"
 checkdepends="check-dev"
 subpackages="$pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/blue-panels/mc6/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
-builddir="$srcdir/mc6-$pkgver"
-
-prepare() {
-	default_prepare
-	./autogen.sh
-}
+source="$pkgname-$pkgver.tar.gz::https://github.com/blue-panels/mcommander/archive/refs/tags/v$pkgver.tar.gz"
+builddir="$srcdir/mcommander-$pkgver"
 
 build() {
-	./configure \
-		--build=$CBUILD \
-		--host=$CHOST \
-		--prefix=/usr \
-		--sysconfdir=/etc \
-		--localstatedir=/var \
-		--mandir=/usr/share/man \
-		--infodir=/usr/share/info \
-		--with-screen=ncurses
-	make
+	meson setup build --prefix=/usr --sysconfdir=/etc
+	meson compile -C build
 }
 
 check() {
-	make check
+	meson test -C build --print-errorlogs
 }
 
 package() {
-	make DESTDIR="$pkgdir" install
+	DESTDIR="$pkgdir" meson install -C build
+	cd "$pkgdir"/usr/bin
+	ln -sf mcommander mc
+	ln -sf mcedit6 mcedit
+	ln -sf mview mcview
+	ln -sf mcdiff6 mcdiff
 }
 
 sha512sums="
-5da63ddec7b4f3251996c8fc17c8108445c2f237877c58651e67170dc844d7972b314ddeedc542e4b93e6a61af8c16ab4ecca904e7a5b8ee6727378b0a2b5f5f  mc6-6.0.4.tar.gz
+83057fd036bda4a45087579cf8daf9dfa92f7f1483b9329d5a24b9bf8204826ce514fc2d2691d3730b6c187e963fcb4cec35d500efa0547ff7eea71d45b3841c  mc6-6.2.0.tar.gz
 "
