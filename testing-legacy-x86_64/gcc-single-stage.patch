@@ -1,0 +1,12 @@
+--- a/core/gcc/APKBUILD
++++ b/core/gcc/APKBUILD
+@@ -408,8 +408,9 @@ build() {
+ 	local version="$VENDOR_DISTRO_NAME $pkgver"
+ 	local gccconfiguration="
++		--disable-bootstrap
+ 		--prefix=/usr
+ 		--mandir=/usr/share/man
+ 		--infodir=/usr/share/info
+ 		--build=$CBUILD
+ 		--host=$CHOST
+ 		--target=$CTARGET

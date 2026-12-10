@@ -1,0 +1,24 @@
+# Generated installer images and APK repositories
+*.iso
+*.apk
+APKINDEX.tar.gz
+
+# Signing material
+*.rsa
+*.rsa.pub
+
+# Local build output and archives
+build/
+dist/
+repo/
+*.tar
+*.tar.gz
+*.tar.xz
+*.tar.zst
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+; fi; done
+HostingRepo.txt

@@ -1,0 +1,7 @@
+--- a/core/gcc/APKBUILD
++++ b/core/gcc/APKBUILD
+@@ -409,3 +409,4 @@ build() {
+ 	local gccconfiguration="
+ 		--disable-bootstrap
++		--disable-libsanitizer
+ 		--prefix=/usr

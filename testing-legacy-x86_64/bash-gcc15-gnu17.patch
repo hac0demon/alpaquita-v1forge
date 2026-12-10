@@ -1,0 +1,6 @@
+--- a/core/bash/APKBUILD
++++ b/core/bash/APKBUILD
+@@ -65,2 +65,3 @@
+ build() {
++	export CFLAGS="$CFLAGS -std=gnu17"
+ 	./configure \\
