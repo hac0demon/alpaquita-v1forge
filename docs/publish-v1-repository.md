@@ -1,6 +1,6 @@
 # Publish the x86-64-v1 APK repository
 
-This adapts the Habr GitHub Actions + Cloudflare workflow to APK. Source recipes stay in the Alpaquita `aports` checkout. The signed `APKINDEX.tar.gz` and public key are served by Cloudflare Pages; each `.apk` is a GitHub Release asset. A small Cloudflare Worker redirects APK download requests to those release assets. Binary packages never enter Git history.
+This adapts the Habr GitHub Actions + Cloudflare workflow to APK. Source recipes stay in the Alpaquita `aports` checkout and are mirrored on the [`package-sources-25-lts` branch](https://github.com/hac0demon/alpaquita-v1forge/tree/package-sources-25-lts). The signed `APKINDEX.tar.gz` and public key are served by Cloudflare Pages; each `.apk` is a GitHub Release asset. A small Cloudflare Worker redirects APK download requests to those release assets. Binary packages never enter Git history.
 
 ## Data flow
 
@@ -18,7 +18,7 @@ GitHub allows up to 1,000 release assets per release and requires each asset to 
 2. In GitHub repository settings, enable Actions and grant the workflow permission to create releases and publish Pages deployments.
 3. Create a Cloudflare Pages project named `alpaquita-v1forge` and enable the `workers.dev` hostname for the Worker.
 4. Add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The API token needs permission to deploy Pages and Workers for the account.
-5. Confirm that `/home/main/alpaquita/aports` is a clean Git checkout, its `origin` has the current Alpaquita `25-lts` branch, and local custom `testing` recipes are committed. The sync script stops if the tree has uncommitted work or if rebase conflicts occur; it retains `v1forge/pre-sync-*` as a recovery branch.
+5. Confirm that `/home/main/alpaquita-aports` is a clean Git checkout, its `origin` has the current Alpaquita `25-lts` branch, and local custom `testing` recipes are committed. The sync script stops if the tree has uncommitted work or if rebase conflicts occur; it retains `v1forge/pre-sync-*` as a recovery branch.
 6. Confirm that the matching private signing key is at `/home/main/.abuild/main-6a4df669.rsa` and the public key is beside it. The private key stays on the WSL runner and is never uploaded.
 7. Set client repositories to the Worker URL shown after deployment, for example:
 

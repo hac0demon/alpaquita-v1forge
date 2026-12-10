@@ -20,7 +20,7 @@ jobs:
     runs-on: [self-hosted, linux, x64, alpaquita-v1]
     timeout-minutes: 360
     env:
-      APORTS_TREE: /home/main/alpaquita/aports
+      APORTS_TREE: /home/main/alpaquita-aports
       REPODEST: /home/main/alpaquita-legacy-repo
       PACKAGER_PRIVKEY: /home/main/.abuild/main-6a4df669.rsa
       PACKAGER_PUBKEY: /home/main/.abuild/main-6a4df669.rsa.pub

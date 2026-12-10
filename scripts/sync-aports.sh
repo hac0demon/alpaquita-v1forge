@@ -3,7 +3,7 @@ set -eu
 
 # Fast-forward the installed Alpaquita branch, replaying local custom aports
 # on top. A backup branch is retained before any rebase.
-APORTS_TREE=${APORTS_TREE:-/home/main/alpaquita/aports}
+APORTS_TREE=${APORTS_TREE:-/home/main/alpaquita-aports}
 APORTS_UPSTREAM_REMOTE=${APORTS_UPSTREAM_REMOTE:-origin}
 APORTS_UPSTREAM_BRANCH=${APORTS_UPSTREAM_BRANCH:-25-lts}
 

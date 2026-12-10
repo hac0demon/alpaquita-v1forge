@@ -12,7 +12,7 @@ V1Forge targets older 64-bit systems that implement the original x86-64 baseline
 - `glibc-sigemptyset.patch` — compatibility fix used by the legacy package build.
 - `LEGACY-ISO-REMAINING.md` — build record and remaining hardware checks.
 
-This repository contains V1Forge's project files. It does not vendor the Alpaquita `aports` tree or generated APK packages. Obtain the matching Alpaquita 25-lts sources in the Alpaquita build environment before using the package build scripts.
+This default branch contains V1Forge's workflow and build tools. The Alpaquita package sources are published separately on the [`package-sources-25-lts` branch](https://github.com/hac0demon/alpaquita-v1forge/tree/package-sources-25-lts); generated APK packages are published as GitHub Release assets.
 
 ## Build environment
 

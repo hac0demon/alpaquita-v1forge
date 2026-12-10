@@ -7,7 +7,7 @@ set -eu
 # and re-sign repository indexes (core, universe, testing, portable).
 # ==============================================================================
 
-APORTS_TREE=${APORTS_TREE:-/home/main/alpaquita/aports}
+APORTS_TREE=${APORTS_TREE:-/home/main/alpaquita-aports}
 REPODEST=${REPODEST:-/home/main/alpaquita-legacy-repo}
 ABUILD_CONF=${ABUILD_CONF:-$APORTS_TREE/testing/legacy-x86_64/abuild.conf}
 PACKAGER_PRIVKEY=${PACKAGER_PRIVKEY:-/home/main/.abuild/main-6a4df669.rsa}
@@ -36,7 +36,7 @@ Options:
   -h, --help          Show this help message
 
 Environment variables:
-  APORTS_TREE         Path to isolated legacy aports tree (default: /home/main/alpaquita-legacy-build)
+  APORTS_TREE         Path to Alpaquita aports tree (default: /home/main/alpaquita-aports)
   REPODEST            Output repository root (default: /home/main/alpaquita-legacy-repo)
   ABUILD_CONF         Path to abuild.conf profile (default: \$APORTS_TREE/testing/legacy-x86_64/abuild.conf)
   PACKAGER_PRIVKEY    RSA private signing key (default: /home/main/.abuild/main-6a4df669.rsa)
