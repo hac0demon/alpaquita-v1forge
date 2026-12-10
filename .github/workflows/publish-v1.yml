@@ -29,11 +29,11 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Sync Alpaquita 25-lts sources
-        run: ./scripts/sync-aports.sh
+        run: bash ./scripts/sync-aports.sh
 
       - id: update
         name: Rebuild outdated core, universe, and custom testing packages
-        run: ./scripts/update-v1-repo.sh --outdated
+        run: bash ./scripts/update-v1-repo.sh --outdated
 
       - name: Prepare release metadata
         if: steps.update.outputs.packages_changed == 'true' || inputs.publish_existing == true
