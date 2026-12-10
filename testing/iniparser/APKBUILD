@@ -1,6 +1,6 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=iniparser
-pkgver=4.2.6
+pkgver=4.3.2
 pkgrel=0
 pkgdesc="C library for parsing INI-style files"
 url="https://github.com/ndevilla/iniparser"
@@ -33,5 +33,5 @@ package() {
 }
 
 sha512sums="
-4057e65011efb005fd212c2316580b9d5d6b835f0a507001324e5ca49ad0e7656508a915484c24cd5b57aece11a9298feb5904fec3535c5191fff62706b15aa9  iniparser-4.2.6.tar.gz
+5a7b64e948b4aeb5e7eab41f107433e24ea82e398a2da26ecd02abedbc0d11cf1f57b3ececaf31989daa7af8a274ef019746b4e7a972cc8be7c39fbaf8de33a4  iniparser-4.3.2.tar.gz
 "
