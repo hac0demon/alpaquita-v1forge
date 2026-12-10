@@ -30,7 +30,7 @@ The default image includes the repositories configured in the build environment.
 
 ## Package updates
 
-Use `scripts/update-v1-repo.sh` in the Alpaquita build environment to rebuild changed or missing packages, refresh indexes, and synchronize the portable repository. See `testing-legacy-x86_64/README.md` for the staged build requirements and CPU compatibility checks. Package versions come from the Alpaquita `aports` checkout and custom APKBUILD recipes used by that build; update and rebuild them there before publishing a refreshed image.
+Use `scripts/sync-aports.sh` to safely rebase committed local package recipes onto the Alpaquita `25-lts` branch, then run `scripts/update-v1-repo.sh --outdated` to rebuild stale packages from `core/`, `universe/`, and custom `testing/` recipes and refresh the portable repository. See [`docs/publish-v1-repository.md`](docs/publish-v1-repository.md) for the GitHub Actions, GitHub Releases, Cloudflare Pages, and Worker publishing workflow. The workflow requires a self-hosted Alpaquita WSL runner and Cloudflare credentials. See `testing-legacy-x86_64/README.md` for the staged build requirements and CPU compatibility checks.
 
 ## Hardware validation
 

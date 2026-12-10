@@ -1,0 +1,6 @@
+name = "alpaquita-v1forge-apk"
+main = "worker.js"
+compatibility_date = "2026-12-09"
+
+[vars]
+METADATA_BASE = "https://alpaquita-v1forge.pages.dev"

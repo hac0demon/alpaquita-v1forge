@@ -7,7 +7,7 @@ set -eu
 # and re-sign repository indexes (core, universe, testing, portable).
 # ==============================================================================
 
-APORTS_TREE=${APORTS_TREE:-/home/main/alpaquita-legacy-build}
+APORTS_TREE=${APORTS_TREE:-/home/main/alpaquita/aports}
 REPODEST=${REPODEST:-/home/main/alpaquita-legacy-repo}
 ABUILD_CONF=${ABUILD_CONF:-$APORTS_TREE/testing/legacy-x86_64/abuild.conf}
 PACKAGER_PRIVKEY=${PACKAGER_PRIVKEY:-/home/main/.abuild/main-6a4df669.rsa}
@@ -221,7 +221,7 @@ if [ "$MODE" = "git" ]; then
 elif [ "$MODE" = "outdated" ]; then
     echo "=== Scanning for missing / outdated packages in $REPODEST ==="
     # Default closure / core set to verify
-    for sec in core universe; do
+    for sec in core universe testing; do
         [ -d "$APORTS_TREE/$sec" ] || continue
         for d in "$APORTS_TREE/$sec"/*; do
             [ -f "$d/APKBUILD" ] || continue
@@ -268,7 +268,14 @@ fi
 
 if [ -z "$PKGS_TO_BUILD" ]; then
     echo "No packages queued for build."
+    if [ -n "${GITHUB_OUTPUT:-}" ]; then
+        echo "packages_changed=false" >> "$GITHUB_OUTPUT"
+    fi
     exit 0
+fi
+
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
+    echo "packages_changed=true" >> "$GITHUB_OUTPUT"
 fi
 
 echo "Packages to build:"

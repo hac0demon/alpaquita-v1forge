@@ -1,0 +1,78 @@
+name: Build and publish x86-64-v1 APK repository
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_existing:
+        description: Publish the current repository even when no packages were rebuilt
+        default: true
+        type: boolean
+  schedule:
+    - cron: "17 5 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    # The runner must be installed in Alpaquita WSL with these labels and have
+    # abuild, apk, the signing key, and the V1Forge checkout available.
+    runs-on: [self-hosted, linux, x64, alpaquita-v1]
+    timeout-minutes: 360
+    env:
+      APORTS_TREE: /home/main/alpaquita/aports
+      REPODEST: /home/main/alpaquita-legacy-repo
+      PACKAGER_PRIVKEY: /home/main/.abuild/main-6a4df669.rsa
+      PACKAGER_PUBKEY: /home/main/.abuild/main-6a4df669.rsa.pub
+      RELEASE_TAG: v1-${{ github.run_number }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync Alpaquita 25-lts sources
+        run: ./scripts/sync-aports.sh
+
+      - id: update
+        name: Rebuild outdated core, universe, and custom testing packages
+        run: ./scripts/update-v1-repo.sh --outdated
+
+      - name: Prepare release metadata
+        if: steps.update.outputs.packages_changed == 'true' || inputs.publish_existing == true
+        run: |
+          mkdir -p _site/portable/x86_64 _site/keys
+          cp "$REPODEST/portable/x86_64/APKINDEX.tar.gz" _site/portable/x86_64/
+          cp "$PACKAGER_PUBKEY" _site/keys/
+
+      - name: Publish APK files as a GitHub Release
+        if: steps.update.outputs.packages_changed == 'true' || inputs.publish_existing == true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: x86-64-v1 repository ${{ env.RELEASE_TAG }}
+          prerelease: true
+          files: /home/main/alpaquita-legacy-repo/portable/x86_64/*.apk
+          fail_on_unmatched_files: true
+          overwrite_files: true
+
+      - name: Build package download map
+        if: steps.update.outputs.packages_changed == 'true' || inputs.publish_existing == true
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ env.RELEASE_TAG }}
+        run: python3 scripts/make-pool-map.py
+
+      - name: Publish index and package map to Cloudflare Pages
+        if: steps.update.outputs.packages_changed == 'true' || inputs.publish_existing == true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name alpaquita-v1forge
+
+      - name: Deploy the APK repository Worker
+        if: steps.update.outputs.packages_changed == 'true' || inputs.publish_existing == true
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config cloudflare/wrangler.toml
